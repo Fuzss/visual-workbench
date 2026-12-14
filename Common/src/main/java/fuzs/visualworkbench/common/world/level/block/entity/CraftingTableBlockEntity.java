@@ -7,7 +7,7 @@ import fuzs.visualworkbench.common.VisualWorkbench;
 import fuzs.visualworkbench.common.init.ModRegistry;
 import fuzs.visualworkbench.common.world.inventory.VisualCraftingMenu;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -67,7 +67,7 @@ public class CraftingTableBlockEntity extends RandomizableContainerBlockEntity i
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

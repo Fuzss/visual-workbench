@@ -1,11 +1,11 @@
 package fuzs.visualworkbench.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.visualworkbench.common.VisualWorkbench;
 import fuzs.visualworkbench.common.world.inventory.VisualCraftingMenu;
 import fuzs.visualworkbench.common.world.level.block.entity.CraftingTableBlockEntity;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.Block;
@@ -23,8 +23,8 @@ public class ModRegistry {
             "crafting",
             VisualCraftingMenu::new);
 
-    static final TagFactory TAGS = TagFactory.make(VisualWorkbench.MOD_ID);
-    public static final TagKey<Block> UNALTERED_WORKBENCHES_BLOCK_TAG = TAGS.registerBlockTag("unaltered_workbenches");
+    public static final TagKey<Block> UNALTERED_WORKBENCHES_BLOCK_TAG = TagKey.create(Registries.BLOCK,
+            VisualWorkbench.id("unaltered_workbenches"));
 
     public static void bootstrap() {
         // NO-OP

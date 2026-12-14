@@ -1,10 +1,9 @@
 package fuzs.visualworkbench.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.BlockEntityRenderersContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BlockStateResolverContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTagsUpdatedCallback;
+import fuzs.puzzleslib.common.api.client.init.v2.registry.ClientRegistryManager;
 import fuzs.puzzleslib.common.api.client.renderer.v1.model.ModelLoadingHelper;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
 import fuzs.visualworkbench.common.VisualWorkbench;
@@ -26,6 +25,10 @@ public class VisualWorkbenchClient implements ClientModConstructor {
     @Override
     public void onConstructMod() {
         registerEventHandlers();
+        ClientRegistryManager clientRegistries = ClientRegistryManager.from(VisualWorkbench.MOD_ID);
+        clientRegistries.registerMenuScreen(ModRegistry.CRAFTING_MENU_TYPE, CraftingScreen::new);
+        clientRegistries.registerBlockEntityRenderer(ModRegistry.CRAFTING_TABLE_BLOCK_ENTITY_TYPE,
+                CraftingTableBlockEntityRenderer::new);
     }
 
     private static void registerEventHandlers() {
@@ -54,16 +57,5 @@ public class VisualWorkbenchClient implements ClientModConstructor {
                         }
                     });
         });
-    }
-
-    @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.CRAFTING_MENU_TYPE.value(), CraftingScreen::new);
-    }
-
-    @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.CRAFTING_TABLE_BLOCK_ENTITY_TYPE.value(),
-                CraftingTableBlockEntityRenderer::new);
     }
 }
