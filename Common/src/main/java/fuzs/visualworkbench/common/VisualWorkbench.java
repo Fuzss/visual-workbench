@@ -10,7 +10,9 @@ import fuzs.puzzleslib.common.api.event.v1.server.ServerResourcesLoadCallback;
 import fuzs.visualworkbench.common.config.ClientConfig;
 import fuzs.visualworkbench.common.config.ServerConfig;
 import fuzs.visualworkbench.common.handler.BlockConversionHandler;
+import fuzs.visualworkbench.common.init.ModBlockEntityTypes;
 import fuzs.visualworkbench.common.init.ModRegistry;
+import fuzs.visualworkbench.common.init.ModTags;
 import fuzs.visualworkbench.common.world.level.block.CraftingTableWithInventoryBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -44,12 +46,12 @@ public class VisualWorkbench implements ModConstructor {
                 .register(BlockConversionHandler.onRegistryEntryAdded(BLOCK_PREDICATE,
                         CraftingTableWithInventoryBlock::new,
                         MOD_ID));
-        AddBlockEntityTypeBlocksCallback.EVENT.register(BlockConversionHandler.onAddBlockEntityTypeBlocks(ModRegistry.CRAFTING_TABLE_BLOCK_ENTITY_TYPE));
-        PlayerInteractEvents.USE_BLOCK.register(BlockConversionHandler.onUseBlock(ModRegistry.UNALTERED_WORKBENCHES_BLOCK_TAG,
+        AddBlockEntityTypeBlocksCallback.EVENT.register(BlockConversionHandler.onAddBlockEntityTypeBlocks(ModBlockEntityTypes.CRAFTING_TABLE_BLOCK_ENTITY_TYPE));
+        PlayerInteractEvents.USE_BLOCK.register(BlockConversionHandler.onUseBlock(ModTags.Blocks.UNALTERED_WORKBENCHES_BLOCK_TAG,
                 null,
                 () -> CONFIG.get(ServerConfig.class).convertVanillaWorkbenchWhenInteracting));
         ServerResourcesLoadCallback.EVENT.register(EventPhase.FIRST,
-                BlockConversionHandler.onServerResourcesLoad(ModRegistry.UNALTERED_WORKBENCHES_BLOCK_TAG,
+                BlockConversionHandler.onServerResourcesLoad(ModTags.Blocks.UNALTERED_WORKBENCHES_BLOCK_TAG,
                         BLOCK_PREDICATE)::accept);
     }
 

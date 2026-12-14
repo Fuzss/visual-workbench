@@ -4,7 +4,7 @@ import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import fuzs.puzzleslib.common.api.container.v1.ContainerMenuHelper;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
 import fuzs.visualworkbench.common.VisualWorkbench;
-import fuzs.visualworkbench.common.init.ModRegistry;
+import fuzs.visualworkbench.common.init.ModBlockEntityTypes;
 import fuzs.visualworkbench.common.world.inventory.VisualCraftingMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
@@ -36,7 +36,7 @@ public class CraftingTableBlockEntity extends RandomizableContainerBlockEntity i
     private final NonNullList<ItemStack> resultItems = NonNullList.withSize(1, ItemStack.EMPTY);
 
     public CraftingTableBlockEntity(BlockPos pos, BlockState blockState) {
-        super(ModRegistry.CRAFTING_TABLE_BLOCK_ENTITY_TYPE.value(), pos, blockState);
+        super(ModBlockEntityTypes.CRAFTING_TABLE_BLOCK_ENTITY_TYPE.value(), pos, blockState);
         this.animationController = WorkbenchVisualsProvider.createAnimationController(pos);
     }
 

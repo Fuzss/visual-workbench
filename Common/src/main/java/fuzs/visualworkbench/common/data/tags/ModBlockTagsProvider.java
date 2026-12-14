@@ -2,7 +2,7 @@ package fuzs.visualworkbench.common.data.tags;
 
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
-import fuzs.visualworkbench.common.init.ModRegistry;
+import fuzs.visualworkbench.common.init.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockItemIds;
@@ -16,7 +16,7 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModRegistry.UNALTERED_WORKBENCHES_BLOCK_TAG)
+        this.tag(ModTags.Blocks.UNALTERED_WORKBENCHES_BLOCK_TAG)
                 .add(BlockItemIds.SMITHING_TABLE.block(), BlockItemIds.FLETCHING_TABLE.block());
     }
 }

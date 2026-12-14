@@ -2,14 +2,16 @@ package fuzs.visualworkbench.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BlockStateResolverContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTagsUpdatedCallback;
-import fuzs.puzzleslib.common.api.client.init.v2.registry.ClientRegistryManager;
 import fuzs.puzzleslib.common.api.client.renderer.v1.model.ModelLoadingHelper;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
 import fuzs.visualworkbench.common.VisualWorkbench;
 import fuzs.visualworkbench.common.client.renderer.blockentity.CraftingTableBlockEntityRenderer;
 import fuzs.visualworkbench.common.handler.BlockConversionHandler;
-import fuzs.visualworkbench.common.init.ModRegistry;
+import fuzs.visualworkbench.common.init.ModBlockEntityTypes;
+import fuzs.visualworkbench.common.init.ModMenuTypes;
+import fuzs.visualworkbench.common.init.ModTags;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.resources.model.BlockStateModelLoader;
@@ -25,16 +27,19 @@ public class VisualWorkbenchClient implements ClientModConstructor {
     @Override
     public void onConstructMod() {
         registerEventHandlers();
-        ClientRegistryManager clientRegistries = ClientRegistryManager.from(VisualWorkbench.MOD_ID);
-        clientRegistries.registerMenuScreen(ModRegistry.CRAFTING_MENU_TYPE, CraftingScreen::new);
-        clientRegistries.registerBlockEntityRenderer(ModRegistry.CRAFTING_TABLE_BLOCK_ENTITY_TYPE,
-                CraftingTableBlockEntityRenderer::new);
     }
 
     private static void registerEventHandlers() {
         ClientTagsUpdatedCallback.EVENT.register(EventPhase.FIRST,
-                BlockConversionHandler.onClientTagsUpdated(ModRegistry.UNALTERED_WORKBENCHES_BLOCK_TAG,
+                BlockConversionHandler.onClientTagsUpdated(ModTags.Blocks.UNALTERED_WORKBENCHES_BLOCK_TAG,
                         VisualWorkbench.BLOCK_PREDICATE)::accept);
+    }
+
+    @Override
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerMenuScreen(ModMenuTypes.CRAFTING_MENU_TYPE, CraftingScreen::new);
+        context.registerBlockEntityRenderer(ModBlockEntityTypes.CRAFTING_TABLE_BLOCK_ENTITY_TYPE,
+                CraftingTableBlockEntityRenderer::new);
     }
 
     @Override

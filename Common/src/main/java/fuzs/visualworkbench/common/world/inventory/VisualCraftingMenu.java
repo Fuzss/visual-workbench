@@ -1,6 +1,6 @@
 package fuzs.visualworkbench.common.world.inventory;
 
-import fuzs.visualworkbench.common.init.ModRegistry;
+import fuzs.visualworkbench.common.init.ModMenuTypes;
 import fuzs.visualworkbench.common.world.level.block.entity.CraftingTableBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
@@ -31,7 +31,7 @@ public class VisualCraftingMenu extends CraftingMenu implements ContainerListene
 
     @Override
     public MenuType<?> getType() {
-        return ModRegistry.CRAFTING_MENU_TYPE.value();
+        return ModMenuTypes.CRAFTING_MENU_TYPE.value();
     }
 
     @Override

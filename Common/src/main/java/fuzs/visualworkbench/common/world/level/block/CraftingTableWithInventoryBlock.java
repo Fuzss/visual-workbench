@@ -1,7 +1,7 @@
 package fuzs.visualworkbench.common.world.level.block;
 
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
-import fuzs.visualworkbench.common.init.ModRegistry;
+import fuzs.visualworkbench.common.init.ModBlockEntityTypes;
 import fuzs.visualworkbench.common.world.level.block.entity.CraftingTableBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +33,7 @@ public class CraftingTableWithInventoryBlock extends BaseEntityBlock implements 
 
     @Override
     public BlockEntityType<? extends CraftingTableBlockEntity> getBlockEntityType() {
-        return ModRegistry.CRAFTING_TABLE_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.CRAFTING_TABLE_BLOCK_ENTITY_TYPE.value();
     }
 
     @Override
