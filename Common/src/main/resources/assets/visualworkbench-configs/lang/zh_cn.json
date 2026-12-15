@@ -1,0 +1,19 @@
+{
+  "visualworkbench.configuration.convert_vanilla_workbench_when_interacting": "交互时转换原版工作台",
+  "visualworkbench.configuration.convert_vanilla_workbench_when_interacting.button": "编辑",
+  "visualworkbench.configuration.convert_vanilla_workbench_when_interacting.tooltip": "§e遗留的原版工作台会在尝试使用时转换。§r\n§6默认值：true§r",
+  "visualworkbench.configuration.ingredient_rendering": "合成材料渲染",
+  "visualworkbench.configuration.ingredient_rendering.button": "编辑",
+  "visualworkbench.configuration.ingredient_rendering.tooltip": "§e使工作台内的合成材料平铺在台面上，而不是悬浮在上方。§r\n§6默认值：FLOATING§r\n§e允许值：NONE, FLAT, FLOATING§r",
+  "visualworkbench.configuration.result_rendering": "合成结果渲染",
+  "visualworkbench.configuration.result_rendering.button": "编辑",
+  "visualworkbench.configuration.result_rendering.tooltip": "§e除工作台内的合成材料外，还渲染合成结果。§r\n§6默认值：true§r",
+  "visualworkbench.configuration.rotate_ingredients": "旋转合成材料",
+  "visualworkbench.configuration.rotate_ingredients.button": "编辑",
+  "visualworkbench.configuration.rotate_ingredients.tooltip": "§e旋转工作台内的合成材料，使其始终面向最近的玩家。§r\n§6默认值：CLOSEST_PLAYER§r\n§e允许值：CLOSEST_PLAYER, CRAFTING_PLAYER, NEVER§r",
+  "visualworkbench.configuration.section.visualworkbench.client.toml": "%s 客户端设置",
+  "visualworkbench.configuration.section.visualworkbench.client.toml.title": "%s 客户端配置",
+  "visualworkbench.configuration.section.visualworkbench.server.toml": "%s 服务器设置",
+  "visualworkbench.configuration.section.visualworkbench.server.toml.title": "%s 服务器配置",
+  "visualworkbench.configuration.title": "%s 配置"
+}
